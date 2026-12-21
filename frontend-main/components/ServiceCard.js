@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function ServiceCard({ service, index }) {
   return (
-    <Link href={`/prestations/${service.slug}`} className="group flex flex-col">
+    <Link href={`/prestations/${service.slug}`} className="group flex w-full flex-col">
       <div className="relative aspect-[4/3] overflow-hidden rounded-arch sm:aspect-[3/4] bg-petal">
         <Image
           src={service.cover}

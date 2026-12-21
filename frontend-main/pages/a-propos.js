@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Seo from "@/components/Seo";
 import CtaBand from "@/components/CtaBand";
+import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 
 const timeline = [
@@ -21,7 +22,7 @@ export default function APropos() {
       />
 
       <section className="container-mb grid items-center gap-12 pb-16 pt-10 md:grid-cols-2 md:pt-16">
-        <div>
+        <div className="animate-fade-up">
           <p className="eyebrow">À propos</p>
           <h1 className="mt-4 font-serif text-5xl leading-tight text-prune md:text-6xl">
             Là où la beauté <em className="text-rose">rencontre la passion</em>
@@ -30,17 +31,17 @@ export default function APropos() {
             Bienvenue chez Meca Beauty, l&apos;institut où beauté, douceur et passion se rencontrent.
           </p>
         </div>
-        <div className="relative aspect-[16/11] overflow-hidden rounded-[2rem] shadow-soft">
+        <div style={{ animationDelay: "200ms" }} className="animate-fade-up relative aspect-[16/11] overflow-hidden rounded-[2rem] shadow-soft">
           <Image src="/images/institut.jpg" alt="L'institut Meca Beauty" fill priority sizes="(min-width: 768px) 50vw, 90vw" className="object-cover" />
         </div>
       </section>
 
       <section className="bg-white/70 py-24">
         <div className="container-mb grid items-start gap-14 md:grid-cols-[1fr_1.2fr]">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-arch">
+          <Reveal className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-arch">
             <Image src="/images/anais-ongles.jpg" alt="Anaïs, fondatrice de Meca Beauty" fill sizes="(min-width: 768px) 40vw, 90vw" className="object-cover" />
-          </div>
-          <div>
+          </Reveal>
+          <Reveal delay={150}>
             <p className="font-script text-4xl text-rose">Je m&apos;appelle Anaïs</p>
             <h2 className="title mt-2">Fondatrice de Meca Beauty</h2>
             <div className="lead mt-6 space-y-5">
@@ -66,7 +67,7 @@ export default function APropos() {
                 </li>
               ))}
             </ol>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -77,14 +78,14 @@ export default function APropos() {
           title="Un espace rose, pensé pour vous"
           text="Un lieu girly et apaisant, où vous pouvez prendre du temps pour vous, vous détendre et ressortir avec le sourire."
         />
-        <div className="mt-14 grid gap-4 md:grid-cols-3">
+        <Reveal className="mt-14 grid gap-4 md:grid-cols-3">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] md:col-span-1">
             <Image src="/images/diplomes.jpg" alt="Les diplômes d'Anaïs dans l'institut" fill sizes="(min-width: 768px) 33vw, 90vw" className="object-cover" />
           </div>
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] md:col-span-2 md:aspect-auto">
             <Image src="/images/institut-2.jpg" alt="Le poste de pose de l'institut Meca Beauty" fill sizes="(min-width: 768px) 66vw, 90vw" className="object-cover" />
           </div>
-        </div>
+        </Reveal>
         <div className="mt-12 text-center">
           <Link href="/prestations" className="btn-ghost">
             Voir les prestations

@@ -1,9 +1,10 @@
 import { contact } from "@/data/services";
+import Reveal from "./Reveal";
 
 export default function CtaBand({ title = "Envie de prendre du temps pour vous ?", text = "Réservez votre moment chez Meca Beauty par téléphone ou en message sur Instagram." }) {
   return (
     <section className="container-mb py-20">
-      <div className="relative overflow-hidden rounded-[2rem] bg-petal px-6 py-16 text-center md:px-16">
+      <Reveal className="relative overflow-hidden rounded-[2rem] bg-petal px-6 py-16 text-center md:px-16">
         <span aria-hidden className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-white/40" />
         <span aria-hidden className="pointer-events-none absolute -bottom-16 -right-8 h-56 w-56 rounded-full bg-rose/10" />
         <p className="font-script text-3xl text-rose">Meca Beauty</p>
@@ -17,7 +18,7 @@ export default function CtaBand({ title = "Envie de prendre du temps pour vous ?
             Écrire sur Instagram
           </a>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

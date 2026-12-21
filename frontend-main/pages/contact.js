@@ -12,7 +12,7 @@ export default function Contact() {
       />
 
       <section className="container-mb grid gap-14 pb-24 pt-10 md:grid-cols-[1.1fr_1fr] md:pt-16">
-        <div>
+        <div className="animate-fade-up">
           <p className="eyebrow">Contact</p>
           <h1 className="mt-4 font-serif text-5xl leading-tight text-prune md:text-6xl">
             Prenons <em className="text-rose">rendez-vous</em>
@@ -59,13 +59,13 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="relative hidden md:block">
+        <div style={{ animationDelay: "200ms" }} className="animate-fade-up relative hidden md:block">
           <div className="relative h-full min-h-[32rem] overflow-hidden rounded-arch shadow-soft">
             <Image src="/images/gelx2.jpg" alt="Pose Gel X réalisée chez Meca Beauty" fill priority sizes="45vw" className="object-cover" />
           </div>
-          <p className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-6 py-3 font-script text-2xl text-rose shadow-soft">
-            À très vite !
-          </p>
+          <div className="absolute inset-x-0 -bottom-5 flex justify-center">
+            <p className="animate-float whitespace-nowrap rounded-full bg-white px-6 py-3 font-script text-2xl text-rose shadow-soft">À très vite !</p>
+          </div>
         </div>
       </section>
     </>

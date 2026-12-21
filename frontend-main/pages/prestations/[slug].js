@@ -3,6 +3,7 @@ import Image from "next/image";
 import Seo from "@/components/Seo";
 import Faq from "@/components/Faq";
 import CtaBand from "@/components/CtaBand";
+import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import { services, getService } from "@/data/services";
 
@@ -16,7 +17,7 @@ export default function ServicePage({ slug }) {
 
       {/* En-tête */}
       <section className="container-mb grid items-center gap-12 pb-16 pt-8 md:grid-cols-[1.1fr_1fr] md:pt-14">
-        <div>
+        <div className="animate-fade-up">
           <nav className="text-xs text-mauve" aria-label="Fil d'Ariane">
             <Link href="/" className="hover:text-rose">Accueil</Link>
             <span className="mx-2">/</span>
@@ -36,7 +37,7 @@ export default function ServicePage({ slug }) {
             </p>
           </div>
         </div>
-        <div className="relative mx-auto w-full max-w-sm md:max-w-none">
+        <div style={{ animationDelay: "200ms" }} className="animate-fade-up relative mx-auto w-full max-w-sm md:max-w-none">
           <div className="relative aspect-[4/5] overflow-hidden rounded-arch shadow-soft">
             <Image src={s.hero} alt={s.name} fill priority sizes="(min-width: 768px) 45vw, 90vw" className="object-cover" />
           </div>
@@ -59,7 +60,7 @@ export default function ServicePage({ slug }) {
               </div>
             )}
           </div>
-          <div>
+          <Reveal delay={150}>
             <p className="eyebrow">Au choix</p>
             <ul className="mt-6 divide-y divide-prune/10 border-y border-prune/10">
               {s.offers.map((o) => (
@@ -72,20 +73,22 @@ export default function ServicePage({ slug }) {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Déroulé */}
       <section className="container-mb py-24">
-        <SectionHeading center eyebrow="Votre rendez-vous" title="Comment ça se passe" />
+        <Reveal>
+          <SectionHeading center eyebrow="Votre rendez-vous" title="Comment ça se passe" />
+        </Reveal>
         <ol className={`mt-14 grid gap-6 sm:grid-cols-2 ${s.steps.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
           {s.steps.map((step, i) => (
-            <li key={step.title} className="rounded-[2rem] bg-petal/60 p-7">
+            <Reveal as="li" key={step.title} delay={i * 120} className="rounded-[2rem] bg-petal/60 p-7">
               <span className="font-serif text-4xl text-rose">0{i + 1}</span>
               <h3 className="mt-4 font-serif text-2xl text-prune">{step.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-mauve">{step.text}</p>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </section>
@@ -99,10 +102,10 @@ export default function ServicePage({ slug }) {
               <div key={g.title}>
                 {s.gallery.length > 1 && <h3 className="mb-5 font-serif text-2xl text-prune">{g.title}</h3>}
                 <div className={`grid gap-4 ${g.images.length > 2 ? "grid-cols-2 md:grid-cols-4" : "grid-cols-2 md:max-w-2xl"}`}>
-                  {g.images.map((src) => (
-                    <div key={src} className="relative aspect-[3/4] overflow-hidden rounded-2xl">
+                  {g.images.map((src, i) => (
+                    <Reveal key={src} delay={i * 80} className="relative aspect-[3/4] overflow-hidden rounded-2xl">
                       <Image src={src} alt={`${g.title}, Meca Beauty`} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover transition duration-500 hover:scale-105" />
-                    </div>
+                    </Reveal>
                   ))}
                 </div>
               </div>
