@@ -1,37 +1,28 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    "./app/**/*.{js,ts,jsx,tsx}",
-    "./pages/**/*.{js,ts,jsx,tsx}",
-    "./components/**/*.{js,ts,jsx,tsx}",
-    // Or if using `src` directory:
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ["./pages/**/*.{js,jsx}", "./components/**/*.{js,jsx}", "./data/**/*.{js,jsx}"],
   theme: {
     extend: {
+      colors: {
+        rose: { DEFAULT: "#ED069E", dark: "#C9047F" },
+        prune: "#95216C",
+        petal: "#F8D6F1",
+        blush: "#FFF5FB",
+        ink: "#3B2233",
+        mauve: "#7D6274",
+      },
       fontFamily: {
-        poppins: ["var(--font-poppins)", "sans-serif"],
+        sans: ["var(--font-poppins)", "system-ui", "sans-serif"],
+        serif: ["var(--font-playfair)", "Georgia", "serif"],
+        script: ["var(--font-script)", "cursive"],
       },
-      animation: {
-        marquee: 'marquee 40s linear infinite', // Durée de l'animation
+      borderRadius: {
+        arch: "999px 999px 1.5rem 1.5rem",
       },
-      keyframes: {
-        marquee: {
-          '0%': {
-            transform: 'translateX(0)',
-          },
-          '100%': {
-            transform: 'translateX(-100%)',
-          },
-        },
-      },
-      
       boxShadow: {
-        "custom-lg": "0px 0px 15px 3px rgba(23,23,23, 0.20)",
-        "custom-md": "0px 0px 10px 2px rgba(23,23,23, 0.16)",
-        "custom-sm": "0px 0px 6px 2px rgba(23,23,23, 0.16)",
+        soft: "0 20px 50px -24px rgba(149, 33, 108, 0.35)",
       },
     },
   },
   plugins: [],
-}
+};

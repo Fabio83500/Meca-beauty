@@ -1,97 +1,161 @@
-import Head from 'next/head'
-import React, { useState } from 'react';
-import Image from 'next/image';
-import Hero from "@/components/Hero/layout"
-import logo from "@/public/assets/images/logo.jpg"
-import Ongles from '@/components/Ongles/layout';
-import QuiSommesNous from '@/components/QuiSommesNous/layout';
-import EmbelissementRegard from '@/components/EmbelissementRegard/layout';
-import Services from "@/components/Services/layout"
-import EpilationFil from '@/components/EpilationFil/layout';
-import StrassDentaire from '@/components/StrassDentaire/layout';
+import Link from "next/link";
+import Image from "next/image";
+import Seo from "@/components/Seo";
+import ServiceCard from "@/components/ServiceCard";
+import SectionHeading from "@/components/SectionHeading";
+import CtaBand from "@/components/CtaBand";
+import { services, contact } from "@/data/services";
+
+const gallery = ["/images/gel1.jpg", "/images/gelx3.jpg", "/images/semi4.jpg", "/images/gel3.jpg", "/images/pieds3.jpg", "/images/gelx2.jpg"];
+
+const promises = [
+  { title: "Sur mesure", text: "Chaque prestation part de vos envies et de votre style. Pas de modèle imposé." },
+  { title: "Dans le détail", text: "Précision, préparation soignée et produits professionnels pour un résultat qui dure." },
+  { title: "Un cocon rose", text: "Un espace girly et apaisant, où l'on prend le temps de vous écouter." },
+];
 
 export default function Home() {
-
-  const [isOpen, setIsOpen] = useState(false);
-
-  const handleClick = () => {
-    setIsOpen(!isOpen);
-  };
   return (
     <>
-      <Head>
-        <title>Meca Beauty by Anaïs </title>
-        <meta name="description" content="
-        Bienvenue chez MECA Beauty, l’institut où beauté, douceur et passion se rencontrent. 
-        Je m’appelle Anaïs, je suis la fondatrice de MECA Beauty, passionnée par le monde des ongles depuis 2018, 
-        j’ai décidé de transformer cette passion en métier, en obtenant mon diplôme de prothésiste ongulaire en septembre 2024.
-         Amoureuse du rose et du détail, j’aime créer une ambiance chaleureuse et bienveillante ou chaque cliente se sent unique, 
-         belle et écoutée. "
-        />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#ED069E"></meta>
-        <link rel="icon" href="/engine.ico" />
-      </Head>
+      <Seo
+        title="Meca Beauty by Anaïs | Prothésiste ongulaire, brow lift et beauté du regard"
+        description="Institut Meca Beauty by Anaïs : pose en gel, Gel X, semi-permanent, nail art, brow lift, épilation au fil et strass dentaire, dans un espace rose et apaisant."
+      />
 
-      <section id="accueil">
-        <nav className="bg-[#95216C] z-50 relative sticky top-0 shadow-lg">
-          <div className="max-w-7xl flex flex-wrap items-center justify-between mx-auto py-4 px-4 md:px-0">
-            <a href="/" className="flex items-center space-x-3 rtl:space-x-reverse">
-            </a>
-            <button onClick={handleClick} className="md:hidden flex items-center  text-white">
-             
-              <div>
-                 {isOpen ? (
-                // Icône croix
-                <svg className="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              ) : (
-                // Icône burger
-                <svg className="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16m-7 6h7" />
-                </svg>
-                
-              )}
-
-              </div>
-             
-            </button>
-            <div className='hidden md:block'>
-              
-              <ul className="flex space-x-10 items-center text-white ">
-                
-                <li><a className="w-full hover:text-[#ED069E]" href="/#accueil">Accueil</a></li>
-                <li><a className="w-full hover:text-[#ED069E]" href="/#ongles"> Beauté des ongles</a></li>
-                <li><a className="w-full hover:text-[#ED069E]" href="/#quiSommesNous">Qui sommes nous</a></li>
-                <li><a className="w-full bg-white px-4 py-1 rounded-2xl text-[#ED069E]" href="/contact">Me contacter</a></li>
-              </ul>
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <span aria-hidden className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-petal/70 blur-3xl" />
+        <div className="container-mb relative grid items-center gap-12 pb-20 pt-10 md:grid-cols-[1.1fr_1fr] md:pb-28 md:pt-16">
+          <div>
+            <p className="eyebrow">Institut de beauté · ongles & regard</p>
+            <h1 className="mt-5 font-serif text-5xl leading-[1.05] text-prune md:text-7xl">
+              La beauté, <br />
+              <em className="text-rose">dans le détail.</em>
+            </h1>
+            <p className="lead mt-6 max-w-md">
+              Bienvenue chez Meca Beauty, l&apos;institut où beauté, douceur et passion se rencontrent. Ongles, sourcils, épilation au fil
+              et strass dentaire, réalisés avec soin par Anaïs.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Link href="/contact" className="btn-primary">
+                Prendre rendez-vous
+              </Link>
+              <Link href="/prestations" className="btn-ghost">
+                Voir les prestations
+              </Link>
             </div>
-            {/* Menu Mobile */}
-            <div className={`${isOpen ? "block" : "hidden"} absolute top-14 left-0 w-full bg-[#95216C] 
-      text-white md:hidden`}>
-        
-              <ul className="flex flex-col p-4 space-y-2">
-                <li><a href="/#ongles" className="block py-2 px-3">Beauté des ongles</a></li>
-                <li><a href="/#quiSommesNous" className="block py-2 px-3">Qui sommes nous</a></li>
-                <li className='px-3'><a className="w-full bg-white px-4 py-1 rounded-2xl text-[#ED069E]" href="/contact">Me contacter</a></li>
+            <p className="mt-10 flex items-center gap-3 text-sm text-mauve">
+              <span className="whitespace-nowrap font-script text-3xl text-rose">by Anaïs</span>
+              <span className="h-px w-10 bg-prune/20" />
+              prothésiste ongulaire diplômée
+            </p>
+          </div>
 
-              </ul>
+          <div className="relative mx-auto w-full max-w-sm md:max-w-none">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-arch shadow-soft">
+              <Image src="/images/gel1.jpg" alt="Pose en gel dégradé rose réalisée chez Meca Beauty" fill priority sizes="(min-width: 768px) 45vw, 90vw" className="object-cover" />
+            </div>
+            <div className="absolute -bottom-6 -left-4 w-36 overflow-hidden rounded-full border-[6px] border-blush shadow-soft md:-left-12 md:w-44">
+              <div className="relative aspect-square">
+                <Image src="/images/institut.jpg" alt="L'institut Meca Beauty" fill sizes="180px" className="object-cover" />
+              </div>
+            </div>
+            <div className="absolute -right-2 top-10 rounded-2xl bg-white px-4 py-3 shadow-soft md:-right-6">
+              <p className="text-xs text-mauve">Pose complète</p>
+              <p className="font-serif text-xl text-prune">dès 40 €</p>
             </div>
           </div>
-        </nav>
-        <Hero />
-        <div className='md:relative xl:-top-16 px-4 md:px-8 xl:px-0'>
-          <Services />
-        </div>
-        <div className='max-w-7xl mx-auto px-4 md:px-8 xl:px-0'>
-          <Ongles />
-          <QuiSommesNous />
-          <EmbelissementRegard />
-          <EpilationFil />
-          <StrassDentaire />
         </div>
       </section>
+
+      {/* Prestations */}
+      <section className="container-mb py-20">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeading eyebrow="Prestations" title="Ce que je vous propose" />
+          <Link href="/prestations" className="text-sm text-prune underline-offset-4 hover:text-rose hover:underline">
+            Toutes les prestations →
+          </Link>
+        </div>
+        <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {services.map((s, i) => (
+            <ServiceCard key={s.slug} service={s} index={i} />
+          ))}
+        </div>
+      </section>
+
+      {/* À propos */}
+      <section className="bg-white/70 py-24">
+        <div className="container-mb grid items-center gap-14 md:grid-cols-2">
+          <div className="relative mx-auto w-full max-w-md">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
+              <Image src="/images/anais-ongles.jpg" alt="Anaïs pendant une pose d'ongles" fill sizes="(min-width: 768px) 40vw, 90vw" className="object-cover" />
+            </div>
+            <p className="absolute -bottom-6 right-4 rounded-full bg-rose px-5 py-2 text-sm text-white shadow-soft">Passionnée depuis 2018</p>
+          </div>
+          <div>
+            <p className="eyebrow">À propos</p>
+            <h2 className="title mt-3">
+              Je m&apos;appelle Anaïs, <br />
+              <em className="text-rose">amoureuse du rose et du détail.</em>
+            </h2>
+            <p className="lead mt-6">
+              Passionnée par le monde des ongles depuis 2018, j&apos;ai fait de cette passion mon métier en obtenant mon diplôme de prothésiste
+              ongulaire. Chez Meca Beauty, j&apos;ai créé une ambiance chaleureuse et bienveillante où chaque cliente se sent unique, belle et
+              écoutée.
+            </p>
+            <ul className="mt-8 grid grid-cols-3 gap-4 border-y border-prune/10 py-6 text-center">
+              <li>
+                <p className="font-serif text-3xl text-prune">2018</p>
+                <p className="mt-1 text-xs text-mauve">premières poses</p>
+              </li>
+              <li>
+                <p className="font-serif text-3xl text-prune">4</p>
+                <p className="mt-1 text-xs text-mauve">diplômes beauté</p>
+              </li>
+              <li>
+                <p className="font-serif text-3xl text-prune">100 %</p>
+                <p className="mt-1 text-xs text-mauve">sur mesure</p>
+              </li>
+            </ul>
+            <Link href="/a-propos" className="btn-ghost mt-8">
+              Découvrir l&apos;institut
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Promesses */}
+      <section className="container-mb py-24">
+        <SectionHeading center eyebrow="L'expérience Meca Beauty" title="Un moment rien que pour vous" />
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
+          {promises.map((p, i) => (
+            <div key={p.title} className="rounded-[2rem] border border-prune/10 bg-white p-8 text-center">
+              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-petal font-serif text-lg text-rose">{i + 1}</span>
+              <h3 className="mt-5 font-serif text-2xl text-prune">{p.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-mauve">{p.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Réalisations */}
+      <section className="py-10">
+        <div className="container-mb flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeading eyebrow="Réalisations" title="Quelques poses récentes" />
+          <a href={contact.instagram} target="_blank" rel="noopener" className="text-sm text-prune underline-offset-4 hover:text-rose hover:underline">
+            Suivre {contact.instagramHandle} →
+          </a>
+        </div>
+        <div className="container-mb mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+          {gallery.map((src, i) => (
+            <div key={src} className={`relative aspect-[3/4] overflow-hidden rounded-2xl ${i % 2 ? "lg:translate-y-8" : ""}`}>
+              <Image src={src} alt="Réalisation ongles Meca Beauty" fill sizes="(min-width: 1024px) 16vw, (min-width: 768px) 33vw, 50vw" className="object-cover transition duration-500 hover:scale-105" />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <CtaBand />
     </>
   );
 }
