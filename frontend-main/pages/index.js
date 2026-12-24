@@ -5,6 +5,7 @@ import ServiceCard from "@/components/ServiceCard";
 import SectionHeading from "@/components/SectionHeading";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
+import HomeNotice from "@/components/HomeNotice";
 import { services, contact } from "@/data/services";
 
 const gallery = ["/images/gel1.jpg", "/images/gelx3.jpg", "/images/semi4.jpg", "/images/gel3.jpg", "/images/pieds3.jpg", "/images/gelx2.jpg"];
@@ -20,7 +21,7 @@ export default function Home() {
     <>
       <Seo
         title="Meca Beauty by Anaïs | Prothésiste ongulaire, brow lift et beauté du regard"
-        description="Institut Meca Beauty by Anaïs : pose en gel, Gel X, semi-permanent, nail art, brow lift, épilation au fil et strass dentaire, dans un espace rose et apaisant."
+        description="Meca Beauty by Anaïs : pose en gel, Gel X, semi-permanent, nail art, brow lift, épilation au fil et strass dentaire. Anaïs vous reçoit chez elle, uniquement sur rendez-vous."
       />
 
       {/* Hero */}
@@ -28,13 +29,13 @@ export default function Home() {
         <span aria-hidden className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-petal/70 blur-3xl" />
         <div className="container-mb relative grid items-center gap-12 pb-20 pt-10 md:grid-cols-[1.1fr_1fr] md:pb-28 md:pt-16">
           <div>
-            <p className="eyebrow animate-fade-up">Institut de beauté · ongles & regard</p>
+            <p className="eyebrow animate-fade-up">Ongles & regard · sur rendez-vous</p>
             <h1 style={{ animationDelay: "120ms" }} className="animate-fade-up mt-5 font-serif text-5xl leading-[1.05] text-prune md:text-7xl">
               La beauté, <br />
               <em className="text-rose">dans le détail.</em>
             </h1>
             <p style={{ animationDelay: "240ms" }} className="animate-fade-up lead mt-6 max-w-md">
-              Bienvenue chez Meca Beauty, l&apos;institut où beauté, douceur et passion se rencontrent. Ongles, sourcils, épilation au fil
+              Bienvenue chez Meca Beauty, là où beauté, douceur et passion se rencontrent. Ongles, sourcils, épilation au fil
               et strass dentaire, réalisés avec soin par Anaïs.
             </p>
             <div style={{ animationDelay: "360ms" }} className="animate-fade-up mt-9 flex flex-col gap-3 sm:flex-row">
@@ -45,6 +46,7 @@ export default function Home() {
                 Voir les prestations
               </Link>
             </div>
+            <HomeNotice className="animate-fade-up mt-6 w-fit" />
             <p style={{ animationDelay: "480ms" }} className="animate-fade-up mt-10 flex items-center gap-3 text-sm text-mauve">
               <span className="whitespace-nowrap font-script text-3xl text-rose">by Anaïs</span>
               <span className="h-px w-10 bg-prune/20" />
@@ -58,7 +60,7 @@ export default function Home() {
             </div>
             <div className="absolute -bottom-6 -left-4 w-36 overflow-hidden rounded-full border-[6px] border-blush shadow-soft md:-left-12 md:w-44">
               <div className="relative aspect-square">
-                <Image src="/images/institut.jpg" alt="L'institut Meca Beauty" fill sizes="180px" className="object-cover" />
+                <Image src="/images/institut.jpg" alt="L'espace de pose de Meca Beauty" fill sizes="180px" className="object-cover" />
               </div>
             </div>
             <div className="animate-float absolute -right-2 top-10 rounded-2xl bg-white px-4 py-3 shadow-soft md:-right-6">
@@ -121,7 +123,7 @@ export default function Home() {
               </li>
             </ul>
             <Link href="/a-propos" className="btn-ghost mt-8">
-              Découvrir l&apos;institut
+              Découvrir l&apos;espace
             </Link>
           </Reveal>
         </div>

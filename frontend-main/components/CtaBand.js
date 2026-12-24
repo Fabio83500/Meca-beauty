@@ -1,7 +1,7 @@
 import { contact } from "@/data/services";
 import Reveal from "./Reveal";
 
-export default function CtaBand({ title = "Envie de prendre du temps pour vous ?", text = "Réservez votre moment chez Meca Beauty par téléphone ou en message sur Instagram." }) {
+export default function CtaBand({ title = "Envie de prendre du temps pour vous ?", text = "Anaïs vous reçoit chez elle, uniquement sur rendez-vous. Réservez par téléphone ou en message sur Instagram : l'adresse vous est communiquée à la confirmation." }) {
   return (
     <section className="container-mb py-20">
       <Reveal className="relative overflow-hidden rounded-[2rem] bg-petal px-6 py-16 text-center md:px-16">

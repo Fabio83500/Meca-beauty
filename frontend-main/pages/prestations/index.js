@@ -3,6 +3,7 @@ import Image from "next/image";
 import Seo from "@/components/Seo";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
+import HomeNotice from "@/components/HomeNotice";
 import { services } from "@/data/services";
 
 export default function Prestations() {
@@ -21,6 +22,7 @@ export default function Prestations() {
           Chaque prestation est réalisée avec soin, dans le respect de vos envies et de votre style, pour un résultat élégant, moderne et
           durable.
         </p>
+        <HomeNotice className="animate-fade-up mx-auto mt-6 max-w-md text-left" />
       </section>
 
       <section className="container-mb space-y-24 py-16">

@@ -3,6 +3,9 @@ export const contact = {
   phoneHref: "tel:+33749438855",
   instagram: "https://www.instagram.com/meca___beauty/",
   instagramHandle: "@meca___beauty",
+  home: "Anaïs vous reçoit chez elle, uniquement sur rendez-vous.",
+  homeDetail:
+    "L'adresse exacte vous est communiquée à la confirmation du rendez-vous. L'adresse indiquée en ligne est celle du parking : merci de ne pas vous présenter sans rendez-vous.",
 };
 
 export const services = [
@@ -74,7 +77,7 @@ export const services = [
       },
       {
         q: "Est-ce que ça abîme l'ongle naturel ?",
-        a: "Non, quand la préparation et la dépose sont faites dans les règles. C'est pour ça que la dépose se fait en institut, jamais en arrachant la matière.",
+        a: "Non, quand la préparation et la dépose sont faites dans les règles. C'est pour ça que la dépose se fait pendant un rendez-vous, jamais en arrachant la matière.",
       },
       {
         q: "Je peux venir avec une inspiration ?",

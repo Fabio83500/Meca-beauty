@@ -4,6 +4,7 @@ import Seo from "@/components/Seo";
 import Faq from "@/components/Faq";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
+import HomeNotice from "@/components/HomeNotice";
 import SectionHeading from "@/components/SectionHeading";
 import { services, getService } from "@/data/services";
 
@@ -36,6 +37,7 @@ export default function ServicePage({ slug }) {
               {s.price} <span className="font-sans text-sm text-mauve">{s.priceNote}</span>
             </p>
           </div>
+          <HomeNotice className="mt-6 max-w-lg" />
         </div>
         <div style={{ animationDelay: "200ms" }} className="animate-fade-up relative mx-auto w-full max-w-sm md:max-w-none">
           <div className="relative aspect-[4/5] overflow-hidden rounded-arch shadow-soft">

@@ -15,7 +15,7 @@ export default function Footer() {
             </span>
           </div>
           <p className="mt-5 max-w-xs text-sm leading-relaxed">
-            Institut de beauté des ongles et du regard. Un espace rose et apaisant, pensé pour prendre du temps pour vous.
+            Beauté des ongles et du regard dans un espace rose et apaisant. Anaïs vous reçoit chez elle, uniquement sur rendez-vous.
           </p>
         </div>
 

@@ -2,13 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import Seo from "@/components/Seo";
 import { contact, services } from "@/data/services";
+import HomeNotice from "@/components/HomeNotice";
 
 export default function Contact() {
   return (
     <>
       <Seo
         title="Contact et rendez-vous | Meca Beauty by Anaïs"
-        description="Prenez rendez-vous chez Meca Beauty by Anaïs par téléphone au 07 49 43 88 55 ou en message sur Instagram @meca___beauty."
+        description="Prenez rendez-vous chez Meca Beauty by Anaïs par téléphone au 07 49 43 88 55 ou sur Instagram @meca___beauty. Anaïs vous reçoit chez elle, uniquement sur rendez-vous."
       />
 
       <section className="container-mb grid gap-14 pb-24 pt-10 md:grid-cols-[1.1fr_1fr] md:pt-16">
@@ -22,7 +23,9 @@ export default function Contact() {
             au plus vite.
           </p>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          <HomeNotice detailed className="mt-8 max-w-xl" />
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
             <a href={contact.phoneHref} className="group rounded-[2rem] bg-white p-7 shadow-sm transition hover:shadow-soft">
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-petal text-rose">
                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>

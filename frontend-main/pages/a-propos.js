@@ -16,8 +16,8 @@ export default function APropos() {
   return (
     <>
       <Seo
-        title="À propos : Anaïs et l'institut | Meca Beauty"
-        description="Découvrez Anaïs, fondatrice de Meca Beauty, prothésiste ongulaire passionnée depuis 2018, et son institut rose, girly et apaisant."
+        title="À propos : Anaïs et son espace | Meca Beauty"
+        description="Découvrez Anaïs, fondatrice de Meca Beauty, prothésiste ongulaire passionnée depuis 2018, qui vous reçoit chez elle, sur rendez-vous, dans un espace rose, girly et apaisant."
         image="/images/institut.jpg"
       />
 
@@ -28,11 +28,11 @@ export default function APropos() {
             Là où la beauté <em className="text-rose">rencontre la passion</em>
           </h1>
           <p className="lead mt-6">
-            Bienvenue chez Meca Beauty, l&apos;institut où beauté, douceur et passion se rencontrent.
+            Bienvenue chez Meca Beauty, là où beauté, douceur et passion se rencontrent.
           </p>
         </div>
         <div style={{ animationDelay: "200ms" }} className="animate-fade-up relative aspect-[16/11] overflow-hidden rounded-[2rem] shadow-soft">
-          <Image src="/images/institut.jpg" alt="L'institut Meca Beauty" fill priority sizes="(min-width: 768px) 50vw, 90vw" className="object-cover" />
+          <Image src="/images/institut.jpg" alt="L'espace de pose de Meca Beauty" fill priority sizes="(min-width: 768px) 50vw, 90vw" className="object-cover" />
         </div>
       </section>
 
@@ -74,16 +74,16 @@ export default function APropos() {
       <section className="container-mb py-24">
         <SectionHeading
           center
-          eyebrow="L'institut"
+          eyebrow="L'espace"
           title="Un espace rose, pensé pour vous"
-          text="Un lieu girly et apaisant, où vous pouvez prendre du temps pour vous, vous détendre et ressortir avec le sourire."
+          text="Anaïs vous accueille chez elle, uniquement sur rendez-vous, dans un espace girly et apaisant où vous pouvez prendre du temps pour vous et ressortir avec le sourire."
         />
         <Reveal className="mt-14 grid gap-4 md:grid-cols-3">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] md:col-span-1">
-            <Image src="/images/diplomes.jpg" alt="Les diplômes d'Anaïs dans l'institut" fill sizes="(min-width: 768px) 33vw, 90vw" className="object-cover" />
+            <Image src="/images/diplomes.jpg" alt="Les diplômes d'Anaïs" fill sizes="(min-width: 768px) 33vw, 90vw" className="object-cover" />
           </div>
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] md:col-span-2 md:aspect-auto">
-            <Image src="/images/institut-2.jpg" alt="Le poste de pose de l'institut Meca Beauty" fill sizes="(min-width: 768px) 66vw, 90vw" className="object-cover" />
+            <Image src="/images/institut-2.jpg" alt="Le poste de pose de Meca Beauty" fill sizes="(min-width: 768px) 66vw, 90vw" className="object-cover" />
           </div>
         </Reveal>
         <div className="mt-12 text-center">
